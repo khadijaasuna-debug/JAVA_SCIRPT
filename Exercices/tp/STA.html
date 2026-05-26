@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liste des stagiaires</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form-row">
+          <div class="field">
+            <label for="id">Le stagiaire </label>
+            <input type="number" id="txtid" name="id" placeholder="Entrer l'identifiant" />
+          </div>
+
+          <div class="field">
+            <label for="module">Module</label>
+            <select id="sltmodule" name="module">
+              <option value="">-- Choisir un module --</option>
+              <option value="algo">Algo</option>
+              <option value="html">HTML</option>
+            </select>
+            <span class="error">Veuillez choisir un module.</span>
+          </div>
+
+          <div class="field">
+            <label for="cc1">CC1</label>
+            <input type="number" id="txtcc1" name="cc1" placeholder="Entrer la note CC1" />
+            <span class="error">La note CC1 est obligatoire.</span>
+          </div>
+
+          <div class="field">
+            <label for="cc2">CC2</label>
+            <input type="number" id="txtcc2" name="cc2" placeholder="Entrer la note CC2" />
+            <span class="error">La note CC2 est obligatoire.</span>
+          </div>
+
+          <div class="field">
+            <label for="cc3">CC3</label>
+            <input type="number" id="txtcc3" name="cc3" placeholder="Entrer la note CC3" />
+            <span class="error">La note CC3 est obligatoire.</span>
+          </div>
+
+          <div class="field">
+            <label for="efm">EFM</label>
+            <input type="number" id="txtefm" name="efm" placeholder="Entrer la note EFM" />
+            <span class="error">La note EFM est obligatoire.</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="btn_ajouter" class="btn btn-primary">Ajouter</button>
+          <button type="reset" class="btn btn-secondary">Annuler</button>
+        </div>
+      </form>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

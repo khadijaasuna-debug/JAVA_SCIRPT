@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <title>Notes des stagiaires</title>
+  <style>
+    body {
+        font-family: Arial;
+        margin: 20px;
+    }
+
+    .form-container {
+        border: 2px dashed #ffff81;
+        padding: 20px;
+        width: 500px;
+        margin-bottom: 20px;
+    }
+
+    h3 {
+        color: green;
+    }
+
+    label {
+        display: inline-block;
+        width: 80px;
+        margin-top: 10px;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 8px 15px;
+        border: none;
+        background: rgb(234, 0, 255);
+        color: white;
+        cursor: pointer;
+    }
+
+    /* TABLE WITH UL */
+    .header, #list li {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        list-style: none;
+        padding: 10px;
+        border: 1px solid #ccc;
+    }
+
+    .header {
+        background: #ddd;
+        font-weight: bold;
+    }
+
+    #list li {
+        background: #f9f9f9;
+        margin-top: 5px;
+    }
+
+    #list button {
+        background: red;
+    }
+
+    .best {
+        margin-top: 15px;
+        padding: 10px;
+        background: #c8e6c9;
+        width: 300px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Notes des stagiaires</h2>
+
+<div class="form-container">
+  <h3>Nouvelle ligne</h3>
+
+  <label>ID:</label>
+  <input type="text" id="id"><br>
+
+  <label>Nom:</label>
+  <input type="text" id="nom"><br>
+
+  <label>Groupe:</label>
+  <select id="groupe">
+    <option>DD101</option>
+    <option>DD102</option>
+  </select><br>
+
+  <label>Filière:</label>
+  <input type="radio" name="filiere" value="TDI"> TDI
+  <input type="radio" name="filiere" value="TDM"> TDM
+  <input type="radio" name="filiere" value="TRI"> TRI<br>
+
+  <label>Module:</label>
+  <input type="checkbox" value="PHP"> PHP
+  <input type="checkbox" value="JS"> JS
+  <input type="checkbox" value="POO"> POO<br>
+
+  <label>Note:</label>
+  <input type="number" id="note"><br>
+
+  <button class="add" onclick="ajouter()">Ajouter la note</button>
+</div>
+
+<!-- HEADER -->
+<ul class="header">
+  <li>ID</li>
+  <li>Nom</li>
+  <li>Note</li>
+  <li>Filière</li>
+  <li>Groupe</li>
+  <li>Module</li>
+  <li>Gestion</li>
+</ul>
+
+<!-- DATA -->
+<ul id="list"></ul>
+
+<!-- BEST NOTE -->
+<div class="best">
+  <span>la meilleure note:</span>
+  <span id="bestNote">0</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Liste des achats</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f6f8;
+    padding:30px;
+}
+
+.container{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    max-width:900px;
+    margin:auto;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    color:#1e7e34;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.save{ background:#007bff; color:white;}
+.clear{ background:#5a6268; color:white;}
+.show{ background:#17a2b8; color:white;}
+.delete{ background:#dc3545; color:white;}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#f1f1f1;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Liste des achats</h2>
+
+<input id="code" placeholder="Code">
+<input id="titre" placeholder="Titre">
+<input id="desc" placeholder="Description">
+<input id="prix" type="number" placeholder="Prix">
+
+<select id="cat">
+<option value="">Catégorie</option>
+<option>Informatique</option>
+<option>Maison</option>
+<option>Électronique</option>
+</select>
+
+<button class="save" onclick="sauvegarder()">Sauvegarder</button>
+<button class="clear" onclick="vider()">Vider</button>
+<br>
+<button class="show" onclick="afficher()">Afficher</button>
+
+<table id="table" style="display:none">
+<thead>
+<tr>
+<th>Code</th>
+<th>Titre</th>
+<th>Description</th>
+<th>Prix</th>
+<th>Catégorie</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<script src="tp.js">
+
+</script>
+
+</body>
+</html>

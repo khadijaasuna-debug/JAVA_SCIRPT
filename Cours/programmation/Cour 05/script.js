@@ -1,0 +1,5 @@
+console.log("okk")
+console.log(document.ELEMENT_NODE)
+console.log(document.body.nodeType)
+console.log(document.body.childNodes[0].parentNode)
+console.log(document.querySelector(".titre").nodeType)

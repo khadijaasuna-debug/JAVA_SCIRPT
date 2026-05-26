@@ -1,0 +1,51 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Learn JS</title>
+    <style>
+        .ci{
+            width: 200px;
+            height: 250px;
+            border: 1px solid black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        input:active{
+            border: 2px solid black;
+        }
+        button{
+            border: 0;
+            background-color: rgb(31, 193, 7);
+            width: 70px;
+            height: 30px;
+            border-radius: 10px;
+        }
+        span{
+            font-size: small;
+        }
+    </style>
+ </head>
+ <body>
+
+    <div class="ci">
+        <label for="txtNom">Nom</label>
+        <input type="text" id="txtNom" /><span id="errNom"></span> 
+
+        <br>
+        <label for="txtCin">Cin</label>
+        <input type="text" id="txtCin" /> <span id="errCin"></span> 
+        <br>
+
+        <button id="btnnAjouter">Valider</button>
+    </div>
+
+    
+    
+    <script src="script.js"></script>
+    
+ </body>
+
+</html>

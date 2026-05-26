@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liste des stagiaires</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f3f4f6;
+      padding: 30px;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      padding: 28px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #1d4ed8;
+      font-size: 30px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #374151;
+      font-size: 22px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 220px;
+    }
+
+    label {
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #374151;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      background-color: #fff;
+      transition: 0.3s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .error {
+      display: none;
+      margin-top: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: #b91c1c;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+    }
+
+    .field.invalid .error {
+      display: block;
+    }
+
+    .field.invalid input,
+    .field.invalid select {
+      border-color: #dc2626;
+      background-color: #fff7f7;
+    }
+
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background-color: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secondary:hover {
+      background-color: #d1d5db;
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top:40px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+
+    thead {
+      background: #2563eb;
+      color: white;
+    }
+
+    th,
+    td {
+      padding: 14px 12px;
+      border: 1px solid #e5e7eb;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fdfbfb;
+    }
+
+    .module-box {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .note {
+      color: #4b5563;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    tfoot {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: bold;
+    }
+
+    tfoot td {
+      padding: 14px 12px;
+      border: 1px solid #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Gestion des stagiaires</h1>
+      <h2>Formulaire d’ajout</h2>
+
+      <form>
+        <div class="form-row">
+          <div class="field">
+            <label for="id">ID</label>
+            <input type="number" id="id" name="id" placeholder="Entrer l'identifiant" />
+            <span class="error">Veuillez saisir un identifiant valide.</span>
+          </div>
+
+          <div class="field">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" placeholder="Entrer le nom" />
+            <span class="error">Le nom est obligatoire.</span>
+          </div>
+
+          <div class="field">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" name="prenom" placeholder="Entrer le prénom" />
+            <span class="error">Le prénom est obligatoire.</span>
+          </div>
+
+          <div class="field">
+            <label for="age">Âge</label>
+            <input type="number" id="age" name="age" placeholder="Entrer l'âge" />
+            <span class="error">Veuillez saisir un âge valide.</span>
+          </div>
+
+          <div class="field">
+            <label for="module">Module</label>
+            <select id="module" name="module">
+              <option value="">-- Choisir un module --</option>
+              <option value="algo">Algo</option>
+              <option value="html">HTML</option>
+            </select>
+            <span class="error">Veuillez choisir un module.</span>
+          </div>
+
+          <div class="field">
+            <label for="cc1">CC1</label>
+            <input type="number" id="cc1" name="cc1" placeholder="Entrer la note CC1" />
+            <span class="error">La note CC1 est obligatoire.</span>
+          </div>
+
+          <div class="field">
+            <label for="cc2">CC2</label>
+            <input type="number" id="cc2" name="cc2" placeholder="Entrer la note CC2" />
+            <span class="error">La note CC2 est obligatoire.</span>
+          </div>
+
+          <div class="field">
+            <label for="cc3">CC3</label>
+            <input type="number" id="cc3" name="cc3" placeholder="Entrer la note CC3" />
+            <span class="error">La note CC3 est obligatoire.</span>
+          </div>
+
+          <div class="field">
+            <label for="efm">EFM</label>
+            <input type="number" id="efm" name="efm" placeholder="Entrer la note EFM" />
+            <span class="error">La note EFM est obligatoire.</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="btn_ajouter" class="btn btn-primary">Ajouter</button>
+          <button type="submit" id="aff" class="btn btn-primary">Afficher</button>
+          <button type="submit" id="mdf" class="btn btn-primary">Modifier</button>
+          <button type="reset" class="btn btn-secondary">Annuler</button>
+        </div>
+      </form>
+
+
+
+      <div class="tdata">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Âge</th>
+              <th>Modules</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4"><strong>Meilleures notes</strong></td>
+              <td>
+                <strong>CC1 max:</strong> 13 
+
+                <strong>CC2 max:</strong> 18 
+
+                <strong>CC3 max:</strong> 14 
+
+                <strong>EFM max:</strong> 26
+              </td>
+            </tr>
+          </tfoot>
+          <tbody id="tdata">
+
+          </tbody>
+        </table>
+
+      </div>
+  </div>
+  <script src="Formulaire.js"></script>
+</body>
+</html>
