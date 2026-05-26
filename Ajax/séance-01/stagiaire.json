@@ -1,0 +1,22 @@
+{ "stagiaire":[
+    {"id":1, "nom":"Radi", "prenom":"Hamza", 
+        "age":18, "modules":[
+                        {"id":1, "libelle":"Algo", "cc1":12, "cc2":3, "cc3":14, "EFM":21 },
+                        {"id":2, "libelle":"HTML", "cc1":13, "cc2":13, "cc3":14, "EFM":26 }
+                        ], "noteEFF" : 12},
+    {"id":2, "nom":"Khalidi", "prenom":"Khadija", 
+        "age":18, "modules":[
+                        {"id":1, "libelle":"Algo", "cc1":12, "cc2":16, "cc3":14, "EFM":21 },
+                        {"id":2, "libelle":"HTML", "cc1":13, "cc2":13, "cc3":14, "EFM":26 }
+                        ], "noteEFF" : 15},
+    {"id":3, "nom":"Nouini", "prenom":"Yasmine", 
+        "age":18, "modules":[
+                        {"id":1, "libelle":"Algo", "cc1":12, "cc2":13, "cc3":14, "EFM":21 },
+                        {"id":2, "libelle":"HTML", "cc1":13, "cc2":13, "cc3":14, "EFM":26 }
+                        ], "noteEFF" : 13},
+    {"id":4, "nom":"Sabir", "prenom":"Mohamed", 
+        "age":18, "modules":[
+                        {"id":1, "libelle":"Algo", "cc1":12, "cc2":18, "cc3":14, "EFM":21 },
+                        {"id":2, "libelle":"HTML", "cc1":13, "cc2":13, "cc3":14, "EFM":26 }
+                        ], "noteEFF" : 14}
+]}
